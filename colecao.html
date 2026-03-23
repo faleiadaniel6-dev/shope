@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coleção — Shopee</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">SHOPEE</a>
+    <div class="nav-links">
+      <a href="index.html">Clima</a>
+      <a href="colecao.html" class="active">Coleção</a>
+      <a href="sobre.html">Sobre</a>
+    </div>
+    <a href="index.html" class="nav-cta">Ver clima →</a>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="page-tag">CATÁLOGO</div>
+      <h1 class="page-title">Nossa <em>Coleção</em></h1>
+      <p class="page-sub">Peças selecionadas para cada condição climática.</p>
+    </div>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filters-bar">
+    <button class="filter-btn active" data-cat="todos">Todos</button>
+    <button class="filter-btn" data-cat="chuva">🌧 Chuva</button>
+    <button class="filter-btn" data-cat="frio">❄️ Frio</button>
+    <button class="filter-btn" data-cat="ameno">🌤 Ameno</button>
+    <button class="filter-btn" data-cat="calor">☀️ Calor</button>
+  </div>
+
+  <!-- GRID DE PRODUTOS -->
+  <div class="products-grid" id="productsGrid">
+
+    <!-- CHUVA -->
+    <div class="product-card" data-cat="chuva">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1519692933481-e162a57d6721?w=400&q=80" alt="Capa de chuva"/>
+        <span class="product-badge">🌧 Chuva</span>
+      </div>
+      <div class="product-info">
+        <span class="product-cat">Outerwear</span>
+        <h3 class="product-name">Capa Impermeável</h3>
+        <p class="product-price">R$ 189,90</p>
+        <a href="#" class="product-btn">Comprar</a>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="chuva">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Tênis impermeável"/>
+        <span class="product-badge">🌧 Chuva</span>
+      </div>
+      <div class="product-info">
+        <span class="product-cat">Calçados</span>
+        <h3 class="product-name">Tênis Impermeável</h3>
+        <p class="product-price">R$ 299,90</p>
+        <a href="#" class="product-btn">Comprar</a>
+      </div>
+    </div>
+
+    <!-- FRIO -->
+    <div class="product-card" data-cat="frio">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1544923246-78954ebe4c1f?w=400&q=80" alt="Casaco de inverno"/>
+        <span class="product-badge">❄️ Frio</span>
+      </div>
+      <div class="product-info">
+        <span class="product-cat">Outerwear</span>
+        <h3 class="product-name">Casaco Pesado</h3>
+        <p class="product-price">R$ 459,90</p>
+        <a href="#" class="product-btn">Comprar</a>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="frio">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=400&q=80" alt="Jaqueta"/>
+        <span class="product-badge">❄️ Frio</span>
+      </div>
+      <div class="product-info">
+        <span class="product-cat">Outerwear</span>
+        <h3 class="product-name">Jaqueta Puffer</h3>
+        <p class="product-price">R$ 349,90</p>
+        <a href="#" class="product-btn">Comprar</a>
+      </div>
+    </div>
+
+    <!-- AMENO -->
+    <div class="product-card" data-cat="ameno">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&q=80" alt="Camiseta"/>
+        <span class="product-badge">🌤 Ameno</span>
+      </div>
+      <div class="product-info">
+        <span class="product-cat">Tops</span>
+        <h3 class="product-name">Camiseta Algodão</h3>
+        <p class="product-price">R$ 89,90</p>
+        <a href="#" class="product-btn">Comprar</a>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="ameno">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1475178626620-a4d074967452?w=400&q=80" alt="Calça"/>
+        <span class="product-badge">🌤 Ameno</span>
+      </div>
+      <div class="product-info">
+        <span class="product-cat">Bottoms</span>
+        <h3 class="product-name">Calça Slim</h3>
+        <p class="product-price">R$ 159,90</p>
+        <a href="#" class="product-btn">Comprar</a>
+      </div>
+    </div>
+
+    <!-- CALOR -->
+    <div class="product-card" data-cat="calor">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Look verão"/>
+        <span class="product-badge">☀️ Calor</span>
+      </div>
+      <div class="product-info">
+        <span class="product-cat">Tops</span>
+        <h3 class="product-name">Regata Dry-fit</h3>
+        <p class="product-price">R$ 69,90</p>
+        <a href="#" class="product-btn">Comprar</a>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="calor">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=400&q=80" alt="Shorts"/>
+        <span class="product-badge">☀️ Calor</span>
+      </div>
+      <div class="product-info">
+        <span class="product-cat">Bottoms</span>
+        <h3 class="product-name">Shorts Leve</h3>
+        <p class="product-price">R$ 99,90</p>
+        <a href="#" class="product-btn">Comprar</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">SHOPEE</div>
+      <div class="footer-links">
+        <a href="index.html">Clima</a>
+        <a href="colecao.html">Coleção</a>
+        <a href="sobre.html">Sobre</a>
+      </div>
+      <p class="footer-copy">© 2025 Shopee · Moda inteligente para cada tempo</p>
+    </div>
+  </footer>
+
+  <script>
+    // Filtro de categorias
+    const btns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.product-card');
+
+    // Pega parâmetro da URL (ex: ?cat=chuva)
+    const urlCat = new URLSearchParams(window.location.search).get('cat');
+    if (urlCat) {
+      btns.forEach(b => b.classList.toggle('active', b.dataset.cat === urlCat));
+      filterCards(urlCat);
+    }
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterCards(btn.dataset.cat);
+      });
+    });
+
+    function filterCards(cat) {
+      cards.forEach(card => {
+        const show = cat === 'todos' || card.dataset.cat === cat;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) card.style.animation = 'fadeUp 0.35s ease both';
+      });
+    }
+  </script>
+</body>
+</html>

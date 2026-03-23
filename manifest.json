@@ -1,0 +1,30 @@
+{
+  "name": "Shopee Weather Wear",
+  "short_name": "Shopee Clima",
+  "description": "Vista-se para o seu clima — sugestões de looks baseadas no tempo da sua cidade.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#c9a84c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "img/sonic.png",
+      "sizes": "192x192",
+      "type": "sonic/png"
+    },
+    {
+      "src": "img/caca.webp",
+      "sizes": "512x512",
+      "type": "caca/webp"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "img/caca.webp",
+      "sizes": "512x512",
+      "type": "caca/png",
+      "form_factor": "narrow"
+    }
+  ]
+}

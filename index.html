@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shopee — Weather Wear</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#c9a84c"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Shopee Clima"/>
+  <link rel="apple-touch-icon" href="img/icon-192.png"/>
+</head>
+<body>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">SHOPEE</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Clima</a>
+      <a href="colecao.html">Coleção</a>
+      <a href="sobre.html">Sobre</a>
+    </div>
+    <a href="colecao.html" class="nav-cta">Comprar →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-label">PREVISÃO DO TEMPO × MODA</div>
+    <h1 class="hero-title">
+      Vista‑se para<br/>
+      <em>o seu clima.</em>
+    </h1>
+    <p class="hero-sub">Descubra o tempo da sua cidade e receba sugestões de looks criadas para cada condição climática.</p>
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="cityInput" placeholder="Digite sua cidade..." autocomplete="off"/>
+        <button id="searchBtn" onclick="getWeather()">
+          <span class="btn-text">Buscar</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+      <div id="errorMsg" class="error-msg hidden"></div>
+    </div>
+
+    <!-- SCROLL HINT -->
+    <div class="scroll-hint">
+      <span>role para ver</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- RESULTADO CLIMA -->
+  <section id="weatherBox" class="weather-section hidden">
+
+    <div class="weather-grid">
+
+      <!-- CARD PRINCIPAL -->
+      <div class="wcard wcard-main">
+        <div class="wcard-top">
+          <div>
+            <div class="wcard-city" id="cityName">—</div>
+            <div class="wcard-condition" id="condition">—</div>
+          </div>
+          <img id="weatherIcon" class="wcard-icon" src="" alt=""/>
+        </div>
+        <div class="wcard-temp" id="temperature">—</div>
+        <div class="wcard-stats">
+          <div class="wstat">
+            <span class="wstat-val" id="humidity">—</span>
+            <span class="wstat-lbl">Umidade</span>
+          </div>
+          <div class="wstat-div"></div>
+          <div class="wstat">
+            <span class="wstat-val" id="wind">—</span>
+            <span class="wstat-lbl">Vento</span>
+          </div>
+          <div class="wstat-div"></div>
+          <div class="wstat">
+            <span class="wstat-val" id="feelsLike">—</span>
+            <span class="wstat-lbl">Sensação</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD OUTFIT -->
+      <div class="wcard wcard-outfit">
+        <div class="outfit-season-tag" id="outfitSeason">—</div>
+        <h3 class="outfit-heading">Look do dia</h3>
+        <img id="outfitImg" class="outfit-img" src="" alt=""/>
+        <p id="outfitText" class="outfit-text"></p>
+        <ul id="outfitItems" class="outfit-tags"></ul>
+        <a id="shopLink" href="colecao.html" target="_blank" class="outfit-shop-btn">
+          Ver coleção completa
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- DICA EXTRA -->
+    <div class="tip-bar" id="tipBar">
+      <span class="tip-icon">💡</span>
+      <span id="tipText">—</span>
+    </div>
+
+  </section>
+
+  <!-- BANNER COLECAO -->
+  <section class="banner-section">
+    <div class="banner-inner">
+      <div class="banner-tag">NOVA COLEÇÃO</div>
+      <h2 class="banner-title">Moda que<br/><em>entende o clima.</em></h2>
+      <p class="banner-sub">Peças pensadas para cada estação, cada temperatura, cada momento.</p>
+      <a href="colecao.html" class="banner-btn">Explorar coleção</a>
+    </div>
+    <div class="banner-visual">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Coleção Shopee"/>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS RÁPIDAS -->
+  <section class="cats-section">
+    <div class="cats-header">
+      <h2 class="cats-title">Por clima</h2>
+      <a href="colecao.html" class="cats-link">Ver tudo →</a>
+    </div>
+    <div class="cats-grid">
+      <a href="colecao.html?cat=chuva" class="cat-card">
+        <div class="cat-emoji">🌧️</div>
+        <span>Chuva</span>
+      </a>
+      <a href="colecao.html?cat=frio" class="cat-card">
+        <div class="cat-emoji">❄️</div>
+        <span>Frio</span>
+      </a>
+      <a href="colecao.html?cat=ameno" class="cat-card">
+        <div class="cat-emoji">🌤️</div>
+        <span>Ameno</span>
+      </a>
+      <a href="colecao.html?cat=calor" class="cat-card">
+        <div class="cat-emoji">☀️</div>
+        <span>Calor</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">SHOPEE</div>
+      <div class="footer-links">
+        <a href="index.html">Clima</a>
+        <a href="colecao.html">Coleção</a>
+        <a href="sobre.html">Sobre</a>
+      </div>
+      <p class="footer-copy">© 2025 Shopee · Moda inteligente para cada tempo</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
